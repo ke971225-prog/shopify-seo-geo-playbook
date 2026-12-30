@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "store_profile": "Anonymized EU/US Shopify DTC Example",
+  "facts": [
+    {
+      "id": "warranty_terms",
+      "claim": "Standard product warranty period",
+      "value": "24-month manufacturer warranty",
+      "source_url": "https://example-dtc-store.com/policies/warranty",
+      "verified_date": "2026-12-20"
+    },
+    {
+      "id": "eu_shipping_sla",
+      "claim": "EU warehouse dispatch SLA",
+      "value": "Ships within 24 business hours (2-4 business days delivery across EU)",
+      "source_url": "https://example-dtc-store.com/policies/shipping-policy",
+      "verified_date": "2026-12-20"
+    }
+  ]
+}
