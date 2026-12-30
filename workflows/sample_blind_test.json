@@ -1,0 +1,27 @@
+{
+  "brand_names": ["ExampleDTC"],
+  "records": [
+    {
+      "qid": "q01",
+      "intent": "definitional",
+      "query": "what is the standard warranty for brushless robotic lawn mowers in germany",
+      "web_search_triggered": true,
+      "chatgpt_top3_domains": ["adac.de", "stiftung-warentest.de"],
+      "perplexity_top3_domains": ["chip.de"],
+      "has_local_indep_review_top3": false,
+      "ai_error_or_conflict": true,
+      "status": "completed"
+    },
+    {
+      "qid": "q02",
+      "intent": "commercial",
+      "query": "how much does annual blade and battery maintenance cost for lidar mowers",
+      "web_search_triggered": true,
+      "chatgpt_top3_domains": ["idealo.de"],
+      "perplexity_top3_domains": ["obi.de"],
+      "has_local_indep_review_top3": false,
+      "ai_error_or_conflict": true,
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Shopify Technical SEO: Canonical Consolidation, Filter/Tag Noindex & Markets hreflang
+  1. Consolidates /collections/<handle>/products/<handle> onto canonical /products/<handle>
+  2. Prevents crawl-budget waste on tag combinations (/collections/all/tag1+tag2) and sort/filter params
+  3. Emits reciprocal hreflang tags for Shopify Markets + x-default
+{%- endcomment -%}
+
+{%- liquid
+  assign clean_canonical = canonical_url
+  if template.name == 'product' and product
+    assign clean_canonical = shop.url | append: product.url
+  endif
+
+  assign should_noindex = false
+  if template.name == 'search'
+    assign should_noindex = true
+  elsif template.name == 'collection'
+    if current_tags and current_tags.size > 0
+      assign should_noindex = true
+    endif
+    if request.query_string contains 'sort_by=' or request.query_string contains 'filter.'
+      assign should_noindex = true
+    endif
+  endif
+-%}
+
+<link rel="canonical" href="{{ clean_canonical }}" />
+
+{%- if should_noindex -%}
+  <meta name="robots" content="noindex, follow" />
+{%- else -%}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+{%- endif -%}
+
+{%- if localization.available_languages.size > 1 -%}
+  {%- for lang in localization.available_languages -%}
+    {%- assign lang_url = request.origin | append: lang.root_url | append: request.path | replace: '//', '/' -%}
+    <link rel="alternate" hreflang="{{ lang.iso_code | downcase }}" href="{{ request.origin }}{{ lang.root_url }}" />
+  {%- endfor -%}
+  <link rel="alternate" hreflang="x-default" href="{{ shop.url }}" />
+{%- endif -%}

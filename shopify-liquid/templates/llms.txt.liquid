@@ -1,0 +1,18 @@
+{%- layout none -%}
+# {{ shop.name }} — AI Search & LLM Directory (/llms.txt)
+> Official canonical store directory for {{ shop.url }}. Currency: {{ cart.currency.iso_code }}.
+
+## Core Store Policies
+- Shipping Policy: {{ shop.url }}/policies/shipping-policy
+- Refund & Return Policy: {{ shop.url }}/policies/refund-policy
+- Contact: {{ shop.url }}/pages/contact
+
+## Featured Collections
+{%- for col in collections limit: 10 -%}
+- [{{ col.title }}]({{ shop.url }}{{ col.url }}): {{ col.products_count }} products
+{%- endfor -%}
+
+## Flagship Products (Canonical Pricing & Availability)
+{%- for prod in collections.all.products limit: 15 -%}
+- [{{ prod.title }}]({{ shop.url }}{{ prod.url }}) — {{ prod.price | money }} ({% if prod.available %}In Stock{% else %}Out of Stock{% endif %})
+{%- endfor -%}
